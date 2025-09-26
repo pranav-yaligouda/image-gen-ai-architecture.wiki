@@ -229,7 +229,7 @@ def controlnet_generation(user_face, activity_prompt):
     )
 ```
 
-### 5. 📱 MOBILE APP INTEGRATION WORKFLOW
+### 4. 📱 MOBILE APP INTEGRATION WORKFLOW
 
 #### A. iOS/Android App Flow
 ```swift
@@ -302,7 +302,7 @@ const generateImage = async (userPhoto, interest) => {
 };
 ```
 
-### 6. 🔄 COMPLETE SYSTEM DATA FLOW
+### 5. 🔄 COMPLETE SYSTEM DATA FLOW
 
 ```mermaid
 graph TD
@@ -322,7 +322,7 @@ graph TD
     N --> O[Display with Share Options]
 ```
 
-### 7. 🎯 PERFORMANCE OPTIMIZATION STRATEGIES
+### 6. 🎯 PERFORMANCE OPTIMIZATION STRATEGIES
 
 #### A. Caching Strategy
 ```python
@@ -397,7 +397,7 @@ class AsyncImageProcessor:
         return generated_image
 ```
 
-### 8. 🔒 PRIVACY & SECURITY CONSIDERATIONS
+### 7. 🔒 PRIVACY & SECURITY CONSIDERATIONS
 
 #### A. Data Handling Best Practices
 ```python

@@ -2,10 +2,10 @@
 
 Key Challenges with High Traffic
 
-# High User Load – When 1000+ users simultaneously create events/activities with interest, the backend must handle a burst of requests efficiently.
+High User Load – When 1000+ users simultaneously create events/activities with interest, the backend must handle a burst of requests efficiently.
 External API Limitations – Third-party image-generation APIs often impose request rate limits, throttling, or quotas that can restrict scalability.
-# Service Downtime Risk – If the external image-generation provider goes down, MeetMux’s functionality is directly impacted, causing degraded user experience.
-#Error Scenarios – Large-scale concurrent requests can cause:
+Service Downtime Risk – If the external image-generation provider goes down, MeetMux’s functionality is directly impacted, causing degraded user experience.
+Error Scenarios – Large-scale concurrent requests can cause:
     Request timeouts
     API quota exceed errors
     Inconsistent prompt/image outputs

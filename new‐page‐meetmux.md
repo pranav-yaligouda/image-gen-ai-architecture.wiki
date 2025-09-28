@@ -1,15 +1,25 @@
-# MeetMux AI Image Generation API - Technical Architecture Plan by Pranav
+# MeetMux AI Image Generation API - Technical Architecture
 
-For MeetMux it is crucial to manage high user traffic load so it may be incossistancies and error scenarios that may occour if there is high traffic. For example if there large no of users(assume 1000+) creating event/activity with intrest then as the image genaration requests using external api services which are restricted to the number of request from a particular client and also in worst case scenario if the api service provider is down then it will directly effect on the MeetMux.
+Key Challenges with High Traffic
 
-After hours of resarch and analysis on the all possible implementaion scenarios i have achived an robust architecture plan with perfect system design of the promt-genarting with the *MINIMAL PERFECT PLAN* and *ultimate production-ready agnostic AI system* below with tailored prompt creation logic to implement for best and accurate results for the image generation with complete keeping factors to be followed for RELIABILITY, CONSISTANCY, ACCURACY, SCALABILITAY AND COST EFFICIENT.
+# High User Load – When 1000+ users simultaneously create events/activities with interest, the backend must handle a burst of requests efficiently.
+External API Limitations – Third-party image-generation APIs often impose request rate limits, throttling, or quotas that can restrict scalability.
+# Service Downtime Risk – If the external image-generation provider goes down, MeetMux’s functionality is directly impacted, causing degraded user experience.
+#Error Scenarios – Large-scale concurrent requests can cause:
+    Request timeouts
+    API quota exceed errors
+    Inconsistent prompt/image outputs
 
-## 1. Minimal Perfect Plan AI System Architecture Overview
+Prompt-Oriented Design – Tailored prompt generation logic ensures consistent, accurate, and context-aware requests before hitting the image generation system.
+Hybrid AI Approach –
+    Primary: External AI image-generation APIs (e.g., Stability, OpenAI, Qwen, etc.)
+    Fallback: Self-hosted open-source models (e.g., Stable Diffusion, Flux, SDXL) to guarantee availability if external APIs fail.
 
+## 1. Perfect Plan AI System Architecture Overview
 ### Core Components
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   MeetMux App   │────│   BACKEND REST   │────│  AI Services    │
+│   MeetMux App   │────│   MeetMux REST   │────│  AI Services    │
 │  (iOS/Android)  │    │      API         │    │   (Multiple)    │
 └─────────────────┘    └──────────────────┘    └─────────────────┘
                               │
@@ -66,16 +76,6 @@ After hours of resarch and analysis on the all possible implementaion scenarios 
          │ • Caching Optimization     • Security Hardening      │
          └──────────────────────────────────────────────────────┘
 ```
-## 🧠 Intelligent Model Selection Strategy
-
-### Multi-Tier Service Architecture
-
-| User Tier | Primary Model | Fallback 1 | Fallback 2 | Cost/Image | Features |
-|-----------|---------------|------------|------------|------------|----------|
-| **Free** | SDXL Local | HuggingFace Free | - | $0.002 | Basic generation |
-| **Standard** | Stability AI | SDXL Local | OpenAI | $0.020 | High quality |
-| **Premium** | OpenAI DALL-E | Stability AI | SDXL Local | $0.040 | Best quality |
-| **Enterprise** | All Models | Load Balanced | Auto-scaling | Variable | Maximum reliability |
 
 
 
